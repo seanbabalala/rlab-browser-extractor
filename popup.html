@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>rlab.works Extractor</title>
+  <style>
+    :root { --bg:#fafafa; --surface:#fff; --ink:#080808; --text:#171719; --muted:#6e6e76; --line:#e6e6ea; --accent:#fc762f; }
+    * { box-sizing:border-box; }
+    body { width:360px; margin:0; padding:16px; background:var(--bg); color:var(--text); font:400 13px/1.5 system-ui,-apple-system,sans-serif; }
+    .head { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .rl-logo { display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; letter-spacing:-0.03em; color:var(--ink); }
+    .rl-logo__mark { position:relative; width:18px; height:18px; border-radius:6px; background:var(--ink); display:inline-block; }
+    .rl-logo__mark i { position:absolute; right:3.2px; bottom:3.2px; width:4.8px; height:4.8px; border-radius:50%; background:var(--accent); }
+    .rl-logo b { color:var(--muted); font-weight:600; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; background:#f1f1f3; font-size:11px; color:#3a3a3f; }
+    .badge::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:12px; }
+    h3 { margin:0 0 8px; font-size:13px; font-weight:500; color:var(--ink); }
+    .muted { color:var(--muted); font-size:11.5px; margin:0; }
+    .row { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    button, .link-btn { flex:1; min-height:34px; padding:6px 10px; border-radius:999px; border:1px solid #c9c9cf; background:transparent; color:var(--ink); font-size:12px; font-weight:500; cursor:pointer; text-align:center; text-decoration:none; }
+    button.primary { background:var(--ink); color:#fafafa; border-color:var(--ink); }
+    select, input { width:100%; padding:7px 9px; border:1px solid #c9c9cf; border-radius:8px; font-size:12px; background:#fff; }
+    pre { margin:8px 0 0; padding:8px; background:#f1f1f3; border-radius:8px; font-size:11px; max-height:110px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <span class="rl-logo"><span class="rl-logo__mark"><i></i></span>rlab<b>.</b>works</span>
+    <span id="tierBadge" class="badge">Free Tier</span>
+  </div>
+
+  <div class="card">
+    <h3>1. Table &amp; Grid Extractor</h3>
+    <p id="tableSummary" class="muted">Scanning active tab...</p>
+    <select id="tableSelect" style="margin-top:8px;"></select>
+    <div class="row">
+      <button id="btnCsv" class="primary">Download CSV</button>
+      <button id="btnTsv">Copy Excel TSV</button>
+    </div>
+    <div class="row">
+      <button id="btnJson">Download JSON</button>
+      <button id="btnMd">Copy Markdown</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2. Instant Page Compliance Audit</h3>
+    <p class="muted">Powered by rlab.works Remote MCP (mcp.sente.in)</p>
+    <div class="row">
+      <button id="btnDmarc">Audit Domain DMARC</button>
+      <button id="btnWcag">Audit WCAG 2.2</button>
+    </div>
+    <pre id="auditOut" style="display:none;"></pre>
+  </div>
+
+  <div class="card">
+    <h3>3. Pro License Key</h3>
+    <div class="row" style="margin-top:0;">
+      <input id="licenseInput" type="password" placeholder="snt_addons_... or snt_suite_..." style="flex:2;" />
+      <button id="btnSaveKey" style="flex:0.8;">Verify</button>
+    </div>
+    <p id="keyMsg" class="muted" style="margin-top:6px;">Free: 5 exports/day · <a href="https://mcp.sente.in/#pricing" target="_blank" rel="noopener">Unlock unlimited ($9/mo or $49/yr)</a></p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "rlab.works Table & Compliance Extractor",
+  "version": "1.0.0",
+  "description": "Extract HTML tables and ARIA data grids into clean CSV, Excel TSV, JSON, or Markdown, and run instant DMARC & WCAG 2.2 audits. Built by rlab.works.",
+  "author": "rlab.works (HK SYC LIMITED)",
+  "homepage_url": "https://mcp.sente.in/ecosystems#extension",
+  "icons": {
+    "16": "icons/rlab-icon-16.png",
+    "32": "icons/rlab-icon-32.png",
+    "48": "icons/rlab-icon-48.png",
+    "128": "icons/rlab-icon-128.png"
+  },
+  "action": {
+    "default_title": "rlab.works Extractor",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/rlab-icon-16.png",
+      "32": "icons/rlab-icon-32.png"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://mcp.sente.in/*"]
+}
