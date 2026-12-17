@@ -127,12 +127,21 @@ async function init() {
     });
     detectedTables = result || [];
     const sel = document.getElementById('tableSelect');
+    sel.textContent = '';
     if (detectedTables.length === 0) {
       document.getElementById('tableSummary').textContent = 'No structured HTML tables or ARIA grids found on this page.';
-      sel.innerHTML = '<option value="0">None found</option>';
+      const opt = document.createElement('option');
+      opt.value = '0';
+      opt.textContent = 'None found';
+      sel.appendChild(opt);
     } else {
       document.getElementById('tableSummary').textContent = `Found ${detectedTables.length} table(s) on ${new URL(activeTabUrl).hostname}.`;
-      sel.innerHTML = detectedTables.map((t, i) => `<option value="${i}">${t.label}</option>`).join('');
+      detectedTables.forEach((t, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = t.label;
+        sel.appendChild(opt);
+      });
     }
   } catch (e) {
     document.getElementById('tableSummary').textContent = `Could not scan tab: ${e.message}`;
